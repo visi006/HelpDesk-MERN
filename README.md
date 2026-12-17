@@ -85,7 +85,15 @@ The included tests cover health and public registration validation. Also manuall
 5. Sign back in as customer and verify the conversation and status.
 
 ## Code0 AI development experience
-This repository includes a `CODE0_USAGE_TEMPLATE.md`. During your actual development, use the Code0 VS Code extension and fill the template with 3–5 real activities, prompts, independent checks and outcomes. Do not claim activities you did not perform.
+
+## AI Development Experience (Code0)
+
+Code0 was selected as an AI coding assistant to support development activities such as code review, backend validation, error handling, frontend improvements, and test-case suggestions.
+
+The development workflow involved reviewing AI-generated suggestions, checking proposed code changes, and verifying application functionality.
+
+For detailed activity documentation, refer to [CODE0_USAGE_TEMPLATE.md](CODE0_USAGE_TEMPLATE.md).
+
 
 ## Known limitations
 - No email notifications, file attachments, SLA timers or password reset flow.
