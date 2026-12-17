@@ -1,0 +1,10 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, Send } from 'lucide-react';
+import api from '../services/api';
+export default function NewTicket() {
+ const [form,setForm]=useState({subject:'',category:'Technical',priority:'Medium',description:''}); const [error,setError]=useState(''); const [busy,setBusy]=useState(false); const navigate=useNavigate();
+ const change=e=>setForm({...form,[e.target.name]:e.target.value});
+ const submit=async e=>{e.preventDefault();setBusy(true);setError('');try{const {data}=await api.post('/tickets',form);navigate(`/tickets/${data.ticket._id}`)}catch(err){setError(err.response?.data?.message||'Unable to create ticket')}finally{setBusy(false)}};
+ return <><Link to="/tickets" className="back-link"><ArrowLeft size={16}/> Back to tickets</Link><div className="page-heading"><div><p className="eyebrow">NEW REQUEST</p><h1>Create a support ticket</h1><p>Tell us what happened and our team will take a look.</p></div></div><div className="panel form-panel"><form onSubmit={submit} className="form-stack">{error&&<div className="alert">{error}</div>}<label>Subject<input name="subject" value={form.subject} onChange={change} placeholder="e.g. Unable to access my account" minLength="4" maxLength="120" required/></label><div className="form-row"><label>Category<select name="category" value={form.category} onChange={change}>{['Technical','Billing','Account','General'].map(x=><option key={x}>{x}</option>)}</select></label><label>Priority<select name="priority" value={form.priority} onChange={change}>{['Low','Medium','High','Critical'].map(x=><option key={x}>{x}</option>)}</select></label></div><label>Description<textarea name="description" value={form.description} onChange={change} placeholder="Describe the issue and what you have tried…" rows="7" minLength="10" maxLength="5000" required/></label><div className="form-actions"><Link className="outline-btn" to="/tickets">Cancel</Link><button className="primary-btn" disabled={busy}>{busy?'Submitting…':'Submit ticket'} <Send size={16}/></button></div></form></div></>;
+}
