@@ -91,3 +91,21 @@ This repository includes a `CODE0_USAGE_TEMPLATE.md`. During your actual develop
 - No email notifications, file attachments, SLA timers or password reset flow.
 - Comments are embedded in ticket documents to keep each ticket conversation together.
 - This is an assessment/demo application. Before production use, add rate limiting, audit logging, refresh-token/session strategy, stronger operational monitoring and security review.
+
+
+## Application Screenshots
+
+### Customer Dashboard
+![Customer Dashboard](screenshots/CUSTOMER%20WEBPAGE.png)
+
+### Create Ticket
+![Create Ticket](screenshots/CREATE%20TICKET%20CUSTOMER.png)
+
+### Agent Dashboard
+![Agent Dashboard](screenshots/AGENT%20DASHBOARD.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/ADMIN%20DASHBOARD.png)
+
+### Admin User Management
+![Admin User Management](screenshots/ADMIN%20FUNCTIONALITY.png)
